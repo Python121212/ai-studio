@@ -34,6 +34,10 @@ GitHubリポジトリの **Settings → Secrets and variables → Actions → Ne
 
 その後 **Actions → Build Android APK → Run workflow** で対象ブランチを選んで実行してください。pushや手動実行でSecretsが揃っていれば、署名・検証済みAPKが `AI-Studio-release-signed-apk` として30日間保存されます。Secretsが未設定ならリリースAPKは作成されません。pull requestでは署名鍵を使用しません。
 
+### GitHub Releasesへの公開
+
+署名用Secretsを登録後、**Actions → Build Android APK → Run workflow** で `main` ブランチを選び、`publish_release` をオンにして未使用の `release_tag`（例: `v1.0.0`）を指定します。署名と検証に成功した場合に限り、APKを添付したGitHub Releaseを作成します。タグが既に存在する場合は別のバージョンを指定してください。公開はmainからの手動実行に限定されます。
+
 既にデバッグ版をインストールしている場合、署名が異なるため直接上書きできません。リリース版をインストールする前にデバッグ版をアンインストールする必要があり、その際にアプリ内の会話・設定も削除されます。
 
 ## ローカルビルド
